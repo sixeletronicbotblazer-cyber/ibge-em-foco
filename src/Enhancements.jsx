@@ -14,7 +14,8 @@ export function Countdown(){
 export function FloatingCTA(){
  const [visible,setVisible]=useState(false);
  useEffect(()=>{const hero=document.querySelector('.hero');const observer=new IntersectionObserver(([entry])=>setVisible(!entry.isIntersecting&&entry.boundingClientRect.bottom<80),{rootMargin:'-80px 0px 0px 0px'});observer.observe(hero);return()=>observer.disconnect();},[]);
- return <div className={`floating-cta ${visible?'is-visible':''}`} inert={!visible?true:undefined}><div><strong>{comercial.price}</strong><span>5 materiais + 2 bônus</span></div><a className="btn" href="#oferta" tabIndex={visible?0:-1}>Quero meu kit<ArrowRight size={18} aria-hidden="true"/></a></div>;
+ const track=()=>{try{window.fbq&&window.fbq('track','InitiateCheckout');window.clarity&&window.clarity('event','InitiateCheckout');}catch(e){}};
+ return <div className={`floating-cta ${visible?'is-visible':''}`} inert={!visible?true:undefined}><div><strong>{comercial.price}</strong><span>5 materiais + 2 bônus</span></div><a className="btn" href={comercial.checkoutUrl||'#oferta'} tabIndex={visible?0:-1} onClick={track} target={comercial.checkoutUrl?'_blank':undefined} rel={comercial.checkoutUrl?'noopener':undefined}>Quero meu kit<ArrowRight size={18} aria-hidden="true"/></a></div>;
 }
 
 // Popup de prova social. Prioriza pedidos reais em window.IBGE_PURCHASES

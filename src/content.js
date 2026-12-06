@@ -49,7 +49,7 @@ export const content = {
     ['Posso estudar pelo celular ou imprimir?', 'Sim. O formato permite leitura no celular, tablet ou computador e impressão para estudo pessoal. Os livros dos mockups representam arquivos digitais; não há envio físico.'],
     ['Qual é a diferença entre exercícios e simulados?', 'Os exercícios ficam organizados por assunto, para treinar um conteúdo específico e conferir a explicação. Os simulados misturam as matérias, para você praticar a sequência e o ritmo da resolução.'],
     ['O material substitui o edital e garante aprovação?', 'O kit é um apoio à preparação. Consulte o edital e as fontes oficiais da seleção e pratique com regularidade. A aprovação depende do desempenho do candidato e das regras da seleção.'],
-    ['As páginas exibidas são o kit inteiro?', 'As imagens apresentam o padrão ilustrado da nova edição. Esta versão da página é destinada à revisão da oferta; a produção integral dos cinco materiais e dos bônus acontece após essa validação.'],
-    ['Como ficam o acesso e a garantia?', 'A proposta comercial prevê pagamento único de R$19,90 e 7 dias para avaliar o material. Checkout, envio dos arquivos e canal de suporte serão configurados antes da abertura das vendas. Nenhum pagamento é processado nesta prévia.']
+    ['As páginas exibidas são o kit inteiro?', 'As imagens apresentam o padrão visual e o estilo das fichas do kit. Após a confirmação do pagamento, você recebe os cinco materiais e os dois bônus completos no e-mail informado na compra.'],
+    ['Como ficam o acesso e a garantia?', 'Pagamento único de R$19,90 com 7 dias para avaliar o material. A compra é processada com segurança pela Cakto e, após a aprovação do pagamento, o acesso chega no e-mail informado na compra. Se não for o que esperava, solicite o reembolso em até 7 dias pelo suporte indicado no checkout.']
   ]
 };
