@@ -1,0 +1,69 @@
+/* ============================================================
+   VIBE FX — animações de entrada, rolagem suave e vida na página
+   ============================================================ */
+
+/* Rolagem fluida em toda a página */
+html{scroll-behavior:smooth}
+
+/* Barra de progresso de leitura */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#06d6a0,#d9e877);transform:scaleX(0);transform-origin:left;will-change:transform}
+
+/* ---------- Palavras que sobem uma a uma ---------- */
+.motion-words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.motion-words .wi{display:inline-block;transform:translateY(112%);opacity:0;filter:blur(5px);transition:transform .62s var(--ease),opacity .5s var(--ease),filter .5s var(--ease);transition-delay:var(--wd,0ms)}
+.motion-words.is-inview .wi{transform:translateY(0);opacity:1;filter:blur(0)}
+
+/* ---------- Reveal geral no scroll ---------- */
+.reveal-fx{opacity:0;transform:translateY(26px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .6s var(--ease);transition-delay:var(--rd,0ms)}
+.reveal-fx.is-inview{opacity:1;transform:translateY(0);filter:blur(0)}
+
+/* ---------- Brilho pulsante nos botões de compra ---------- */
+.btn{position:relative;animation:btn-glow 3.2s ease-in-out infinite}
+@keyframes btn-glow{
+  0%,100%{box-shadow:0 4px 0 var(--green-dark),0 10px 21px rgba(22,117,75,.16)}
+  50%{box-shadow:0 4px 0 var(--green-dark),0 12px 34px rgba(6,214,160,.42)}
+}
+
+/* ---------- Selo do hero balança sutilmente ---------- */
+.hero-pill{animation:pill-float 4.5s ease-in-out infinite}
+@keyframes pill-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* ============================================================
+   POPUP DE PROVA SOCIAL — "Fulano comprou há X minutos"
+   ============================================================ */
+.toast-vibe{background:#03241df5;color:#e6fbf6;border:1px solid #06d6a05c;box-shadow:0 18px 55px #031b1780;overflow:hidden;border-radius:18px;bottom:108px;animation:toast-vibe-in .5s cubic-bezier(.16,1.02,.26,1)}
+.toast-vibe.toast-out{animation:toast-vibe-out .4s var(--ease) forwards}
+@keyframes toast-vibe-in{from{opacity:0;transform:translateX(-115%)}to{opacity:1;transform:translateX(0)}}
+@keyframes toast-vibe-out{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-115%)}}
+
+.toast-avatar{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(135deg,#06d6a0,#0c4137);color:#031b17;font-weight:900;font-size:14px;letter-spacing:.5px;box-shadow:0 0 0 3px #06d6a033}
+.toast-body{min-width:0;position:relative}
+.toast-body strong{font-size:13.5px;color:#fff;display:block}
+.toast-body p{font-size:11.5px;line-height:1.45;margin:3px 0 0;color:#bfdfd3}
+.toast-verified{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:10px;color:#06d6a0;font-weight:700}
+.toast-verified svg{flex:none}
+.toast-bar{position:absolute;left:0;bottom:-4px;height:2.5px;width:100%;background:linear-gradient(90deg,#06d6a0,#d9e877);transform-origin:left;animation:toast-bar-run linear forwards}
+@keyframes toast-bar-run{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast-vibe button{color:#bfdfd3;align-self:flex-start}
+.toast-vibe button:hover{color:#fff}
+
+/* ---------- Espaço para a barra de CTA fixa no fim da página ---------- */
+.footer{padding-bottom:110px}
+@media(max-width:430px){
+  .footer{padding-bottom:130px}
+  .toast-vibe{bottom:128px;max-width:calc(100% - 24px)}
+  .toast-vibe p{font-size:11px}
+  .toast-vibe strong{font-size:12.5px}
+}
+
+/* Preferência de movimento reduzido: desliga tudo */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.hero-pill{animation:none}
+  .motion-words .wi{transform:none;opacity:1;filter:none;transition:none}
+  .reveal-fx{opacity:1;transform:none;filter:none;transition:none}
+  .toast-vibe{animation:none}
+  .toast-vibe.toast-out{animation:none}
+  .toast-bar{animation:none}
+}
